@@ -16,32 +16,47 @@ const PROJECTS = [
   {
     title: "GaitScan",
     year: "2026",
-    desc: "Full-stack AI system to analyze human gait from video using MediaPipe and OpenCV, generating clinical-style reports with AI-driven exercise prescriptions via a RAG pipeline.",
+    desc: "Full-stack AI system to analyze human gait from video using MediaPipe and OpenCV, generating clinical-style reports with AI-driven exercise prescriptions via a RAG pipeline and LLM integration.",
     stack: ["React", "FastAPI", "Python", "MediaPipe", "OpenCV", "Groq", "PostgreSQL", "JWT"],
-    live: "#",
-    github: "#",
-    accent: "#00e5a0",
-    icon: "🦿",
+    links: [
+      { label: "Live", url: "https://gaitscan-frontend.vercel.app" },
+      { label: "Frontend", url: "https://github.com/KanveerMadan/gaitscan-frontend.git" },
+      { label: "Backend", url: "https://github.com/KanveerMadan/GaitScan.git" },
+    ],
+    tag: "AI · Health",
   },
   {
     title: "GreenPrint",
     year: "2026",
     desc: "Web app that scores users' digital carbon footprint (0–100 BDCI) based on internet habits, calibrated to India's power grid which is 1.67× more carbon-intensive than the global average.",
     stack: ["React", "Tailwind CSS", "FastAPI", "Scikit-learn", "XGBoost", "Gemini 2.0 Flash"],
-    live: "#",
-    github: "#",
-    accent: "#4ade80",
-    icon: "🌱",
+    links: [
+      { label: "Live", url: "https://greenprint-bdci.vercel.app" },
+      { label: "GitHub", url: "https://github.com/KanveerMadan/greenprint-bdci.git" },
+    ],
+    tag: "AI · Sustainability",
   },
   {
     title: "ResQBot",
     year: "2025",
     desc: "Production-ready earthquake monitoring system using an ensemble ML model to classify USGS seismic events in real-time, delivering tiered alerts and natural language QA over WhatsApp.",
     stack: ["Python", "FastAPI", "Docker", "PostgreSQL", "Scikit-learn", "REST APIs"],
-    live: "#",
-    github: "#",
-    accent: "#f97316",
-    icon: "🌍",
+    links: [
+      { label: "Demo", url: "https://youtube.com/shorts/6s9CHeJ8sJw?si=eZGm1suR_LybZDrm" },
+      { label: "GitHub", url: "https://github.com/KanveerMadan/ResQbot.git" },
+    ],
+    tag: "ML · Systems",
+  },
+  {
+    title: "Music Recommender",
+    year: "2025",
+    desc: "Content-based music recommendation engine that suggests tracks based on audio features and listening patterns, deployed as a full-stack web app.",
+    stack: ["Python", "React", "Scikit-learn", "Pandas", "REST APIs"],
+    links: [
+      { label: "Live", url: "https://music-recommender-ly2d.onrender.com" },
+      { label: "GitHub", url: "https://github.com/KanveerMadan/music-recommender.git" },
+    ],
+    tag: "ML · Web",
   },
 ];
 
@@ -50,17 +65,15 @@ const RESEARCH = [
     title: "AI-Driven Earthquake Prediction and Alert System: A Hybrid Approach Using Seismic Data and Metadata",
     venue: "ICSDCT-2025, VIPS Delhi",
     type: "Published & Presented",
-    color: "#f97316",
   },
   {
     title: "Adversarially Robust Phishing Email Detection via Deep Learning Architectures",
     venue: "IICTDS-2025, NMIMS Chandigarh",
     type: "Presented",
-    color: "#00e5a0",
   },
 ];
 
-function useInView(threshold = 0.15) {
+function useInView(threshold = 0.12) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
@@ -71,51 +84,53 @@ function useInView(threshold = 0.15) {
   return [ref, inView];
 }
 
-function FadeIn({ children, delay = 0, y = 24 }) {
+function FadeIn({ children, delay = 0, y = 20 }) {
   const [ref, inView] = useInView();
   return (
     <div ref={ref} style={{
       opacity: inView ? 1 : 0,
       transform: inView ? "translateY(0)" : `translateY(${y}px)`,
-      transition: `opacity 0.65s ease ${delay}s, transform 0.65s ease ${delay}s`,
+      transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
     }}>
       {children}
     </div>
   );
 }
 
-function Navbar({ active, onNav }) {
+const O = "#C84B11"; // orange accent
+const OL = "#FDF0E8"; // orange tint bg
+
+function Navbar({ active }) {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 40);
+    const h = () => setScrolled(window.scrollY > 30);
     window.addEventListener("scroll", h);
     return () => window.removeEventListener("scroll", h);
   }, []);
   return (
     <nav style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-      padding: "0 2rem",
-      background: scrolled ? "rgba(8,8,12,0.92)" : "transparent",
-      backdropFilter: scrolled ? "blur(16px)" : "none",
-      borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
-      transition: "all 0.3s ease",
+      padding: "0 clamp(1.5rem, 6vw, 6rem)",
+      background: scrolled ? "rgba(255,255,255,0.94)" : "transparent",
+      backdropFilter: scrolled ? "blur(12px)" : "none",
+      borderBottom: scrolled ? "1px solid #f0ede8" : "none",
+      transition: "all 0.35s ease",
       display: "flex", alignItems: "center", justifyContent: "space-between", height: 64,
     }}>
-      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 15, color: "#00e5a0", letterSpacing: "0.08em" }}>
-        KM<span style={{ color: "rgba(255,255,255,0.3)" }}>.dev</span>
+      <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 600, color: "#1a1208", letterSpacing: "0.02em" }}>
+        KM
       </span>
-      <div style={{ display: "flex", gap: "2rem" }} className="nav-links">
+      <div style={{ display: "flex", gap: "2.5rem" }}>
         {NAV_LINKS.map(l => (
-          <a key={l} href={`#${l.toLowerCase()}`} onClick={() => onNav(l)}
+          <a key={l} href={`#${l.toLowerCase()}`}
             style={{
-              fontFamily: "'Space Mono', monospace", fontSize: 12, letterSpacing: "0.08em",
-              color: active === l ? "#00e5a0" : "rgba(255,255,255,0.5)",
+              fontFamily: "'DM Sans', sans-serif", fontSize: 13, letterSpacing: "0.06em",
+              color: active === l ? O : "#888070",
               textDecoration: "none", transition: "color 0.2s",
-              textTransform: "uppercase",
+              fontWeight: active === l ? 500 : 400,
+              borderBottom: active === l ? `1.5px solid ${O}` : "1.5px solid transparent",
+              paddingBottom: 2,
             }}
-            onMouseEnter={e => e.target.style.color = "#fff"}
-            onMouseLeave={e => e.target.style.color = active === l ? "#00e5a0" : "rgba(255,255,255,0.5)"}
           >{l}</a>
         ))}
       </div>
@@ -131,149 +146,158 @@ function Hero() {
     const t = setInterval(() => {
       if (i <= full.length) { setTyped(full.slice(0, i)); i++; }
       else clearInterval(t);
-    }, 45);
+    }, 48);
     return () => clearInterval(t);
   }, []);
 
   return (
     <section id="about" style={{
       minHeight: "100vh", display: "flex", flexDirection: "column",
-      justifyContent: "center", padding: "0 clamp(1.5rem, 8vw, 8rem)",
-      position: "relative", overflow: "hidden",
+      justifyContent: "center", padding: "0 clamp(1.5rem, 6vw, 6rem)",
+      background: "#FDFAF6", position: "relative", overflow: "hidden",
     }}>
-      {/* Grid bg */}
+      {/* Subtle decorative circle */}
       <div style={{
-        position: "absolute", inset: 0,
-        backgroundImage: "linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px)",
-        backgroundSize: "60px 60px",
-        maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+        position: "absolute", top: "10%", right: "-5%",
+        width: 420, height: 420, borderRadius: "50%",
+        border: "1px solid #f0e4d4", pointerEvents: "none",
       }} />
-      {/* Glow */}
       <div style={{
-        position: "absolute", top: "20%", left: "60%",
-        width: 500, height: 500, borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%)",
-        pointerEvents: "none",
+        position: "absolute", top: "15%", right: "2%",
+        width: 260, height: 260, borderRadius: "50%",
+        border: "1px solid #f5dcc8", pointerEvents: "none",
       }} />
 
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 900 }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 820 }}>
         <div style={{
-          fontFamily: "'Space Mono', monospace", fontSize: 13, color: "#00e5a0",
-          letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "1.5rem",
-          opacity: 0, animation: "fadeUp 0.6s ease 0.2s forwards",
+          fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: O,
+          letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "1.75rem",
+          fontWeight: 500,
+          opacity: 0, animation: "fadeUp 0.55s ease 0.2s forwards",
         }}>
-          Hello, World — I'm
+          B.Tech AI & ML · VIPS Delhi · 8.73 CGPA
         </div>
+
         <h1 style={{
-          fontSize: "clamp(3rem, 10vw, 7rem)", fontFamily: "'Syne', sans-serif",
-          fontWeight: 800, lineHeight: 1.0, margin: "0 0 1.5rem",
-          color: "#fff",
-          opacity: 0, animation: "fadeUp 0.6s ease 0.4s forwards",
+          fontSize: "clamp(3.5rem, 11vw, 7.5rem)",
+          fontFamily: "'Cormorant Garamond', serif",
+          fontWeight: 600, lineHeight: 0.95, margin: "0 0 2rem",
+          color: "#1a1208", letterSpacing: "-0.01em",
+          opacity: 0, animation: "fadeUp 0.55s ease 0.35s forwards",
         }}>
           Kanveer<br />
-          <span style={{ color: "#00e5a0" }}>Madan</span>
+          <em style={{ color: O, fontStyle: "italic" }}>Madan</em>
         </h1>
-        <div style={{
-          fontSize: "clamp(1rem, 2.5vw, 1.35rem)", color: "rgba(255,255,255,0.55)",
-          fontFamily: "'Space Mono', monospace", marginBottom: "2.5rem", minHeight: "2rem",
-          opacity: 0, animation: "fadeUp 0.6s ease 0.6s forwards",
-        }}>
-          {typed}<span style={{ animation: "blink 1s infinite", color: "#00e5a0" }}>|</span>
-        </div>
+
         <p style={{
-          fontSize: "clamp(0.95rem, 1.5vw, 1.1rem)", color: "rgba(255,255,255,0.45)",
-          maxWidth: 560, lineHeight: 1.8, marginBottom: "3rem",
-          fontFamily: "'DM Sans', sans-serif",
-          opacity: 0, animation: "fadeUp 0.6s ease 0.8s forwards",
+          fontFamily: "'DM Sans', sans-serif", fontSize: "clamp(0.95rem, 1.4vw, 1.1rem)",
+          color: "#9a8e7e", lineHeight: 1.9, maxWidth: 520, marginBottom: "3rem",
+          fontWeight: 400,
+          opacity: 0, animation: "fadeUp 0.55s ease 0.5s forwards",
         }}>
-          Third-year B.Tech student in AI & Machine Learning at VIPS, Delhi.
-          Building end-to-end systems across AI, full-stack, and research domains.
-          CGPA: <span style={{ color: "#fff" }}>8.73/10</span>
+          Building end-to-end AI and full-stack systems — from gait analysis
+          platforms to earthquake alert networks. Two published research papers.
+          Based in Delhi, India.
         </p>
+
         <div style={{
           display: "flex", gap: "1rem", flexWrap: "wrap",
-          opacity: 0, animation: "fadeUp 0.6s ease 1s forwards",
+          opacity: 0, animation: "fadeUp 0.55s ease 0.65s forwards",
         }}>
           <a href="#projects" style={{
-            padding: "0.8rem 2rem", background: "#00e5a0", color: "#08080c",
-            fontFamily: "'Space Mono', monospace", fontSize: 13, fontWeight: 700,
-            letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none",
-            borderRadius: 2, transition: "transform 0.2s, box-shadow 0.2s",
+            padding: "0.85rem 2.25rem",
+            background: O, color: "#fff",
+            fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 500,
+            letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none",
+            borderRadius: 1, transition: "opacity 0.2s",
           }}
-            onMouseEnter={e => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 8px 24px rgba(0,229,160,0.3)"; }}
-            onMouseLeave={e => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = "none"; }}
-          >View Projects</a>
+            onMouseEnter={e => e.target.style.opacity = "0.87"}
+            onMouseLeave={e => e.target.style.opacity = "1"}
+          >View Work</a>
           <a href="mailto:kanveermadan@gmail.com" style={{
-            padding: "0.8rem 2rem", background: "transparent",
-            border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.7)",
-            fontFamily: "'Space Mono', monospace", fontSize: 13,
-            letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none",
-            borderRadius: 2, transition: "all 0.2s",
+            padding: "0.85rem 2.25rem",
+            background: "transparent",
+            border: "1px solid #d8cfc4", color: "#5a5040",
+            fontFamily: "'DM Sans', sans-serif", fontSize: 13,
+            letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none",
+            borderRadius: 1, transition: "all 0.2s",
           }}
-            onMouseEnter={e => { e.target.style.borderColor = "#00e5a0"; e.target.style.color = "#00e5a0"; }}
-            onMouseLeave={e => { e.target.style.borderColor = "rgba(255,255,255,0.2)"; e.target.style.color = "rgba(255,255,255,0.7)"; }}
+            onMouseEnter={e => { e.target.style.borderColor = O; e.target.style.color = O; }}
+            onMouseLeave={e => { e.target.style.borderColor = "#d8cfc4"; e.target.style.color = "#5a5040"; }}
           >Get In Touch</a>
         </div>
-        {/* Social row */}
+
         <div style={{
-          display: "flex", gap: "1.5rem", marginTop: "3rem", alignItems: "center",
-          opacity: 0, animation: "fadeUp 0.6s ease 1.2s forwards",
+          display: "flex", gap: "2rem", marginTop: "3.5rem", alignItems: "center",
+          opacity: 0, animation: "fadeUp 0.55s ease 0.8s forwards",
         }}>
-          <a href="https://linkedin.com/in/kanveer-madan" target="_blank" rel="noreferrer"
-            style={{ color: "rgba(255,255,255,0.3)", textDecoration: "none", fontSize: 13, fontFamily: "'Space Mono', monospace", transition: "color 0.2s" }}
-            onMouseEnter={e => e.target.style.color = "#00e5a0"}
-            onMouseLeave={e => e.target.style.color = "rgba(255,255,255,0.3)"}
-          >LinkedIn ↗</a>
-          <span style={{ color: "rgba(255,255,255,0.1)" }}>|</span>
-          <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 13, fontFamily: "'Space Mono', monospace" }}>Delhi, India</span>
-          <span style={{ color: "rgba(255,255,255,0.1)" }}>|</span>
-          <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 13, fontFamily: "'Space Mono', monospace" }}>+91 8882798258</span>
+          {[
+            { label: "LinkedIn", url: "https://linkedin.com/in/kanveer-madan" },
+            { label: "GitHub", url: "https://github.com/KanveerMadan" },
+            { label: "+91 8882798258", url: null },
+          ].map((item, i) => (
+            <span key={i} style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
+              {i > 0 && <span style={{ width: 1, height: 14, background: "#d8cfc4", display: "inline-block" }} />}
+              {item.url
+                ? <a href={item.url} target="_blank" rel="noreferrer" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#9a8e7e", textDecoration: "none", transition: "color 0.2s" }}
+                    onMouseEnter={e => e.target.style.color = O}
+                    onMouseLeave={e => e.target.style.color = "#9a8e7e"}
+                  >{item.label} ↗</a>
+                : <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#9a8e7e" }}>{item.label}</span>
+              }
+            </span>
+          ))}
         </div>
       </div>
 
-      {/* Scroll hint */}
+      {/* Scroll cue */}
       <div style={{
-        position: "absolute", bottom: "2rem", left: "50%", transform: "translateX(-50%)",
-        display: "flex", flexDirection: "column", alignItems: "center", gap: 8,
-        opacity: 0, animation: "fadeUp 0.6s ease 1.5s forwards",
+        position: "absolute", bottom: "2.5rem", left: "clamp(1.5rem, 6vw, 6rem)",
+        display: "flex", alignItems: "center", gap: 12,
+        opacity: 0, animation: "fadeUp 0.55s ease 1.1s forwards",
       }}>
-        <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 10, color: "rgba(255,255,255,0.2)", letterSpacing: "0.15em" }}>SCROLL</span>
-        <div style={{ width: 1, height: 48, background: "linear-gradient(to bottom, rgba(0,229,160,0.5), transparent)", animation: "scrollLine 1.5s ease infinite" }} />
+        <div style={{ width: 40, height: 1, background: "#d0c4b4" }} />
+        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#c0b4a0", letterSpacing: "0.15em", textTransform: "uppercase" }}>Scroll</span>
       </div>
     </section>
+  );
+}
+
+function SectionHead({ num, title }) {
+  return (
+    <FadeIn>
+      <div style={{ display: "flex", alignItems: "baseline", gap: "1.25rem", marginBottom: "3.5rem" }}>
+        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: O, letterSpacing: "0.15em", fontWeight: 500 }}>{num}</span>
+        <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 600, color: "#1a1208", margin: 0, letterSpacing: "-0.01em" }}>{title}</h2>
+        <div style={{ flex: 1, height: 1, background: "#ede5da", marginLeft: "0.5rem" }} />
+      </div>
+    </FadeIn>
   );
 }
 
 function Skills() {
   const [ref, inView] = useInView();
   return (
-    <section id="skills" style={{ padding: "8rem clamp(1.5rem, 8vw, 8rem)" }}>
-      <FadeIn>
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "#00e5a0", letterSpacing: "0.2em" }}>02 /</span>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#fff", margin: 0 }}>Skills</h2>
-          <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-        </div>
-      </FadeIn>
-      <div ref={ref} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem" }}>
+    <section id="skills" style={{ padding: "7rem clamp(1.5rem, 6vw, 6rem)", background: "#fff" }}>
+      <SectionHead num="02 /" title="Skills" />
+      <div ref={ref} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1px", border: "1px solid #ede5da", borderRadius: 4, overflow: "hidden" }}>
         {Object.entries(SKILLS).map(([cat, items], i) => (
           <div key={cat} style={{
-            background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: 8, padding: "1.5rem",
+            padding: "1.5rem",
+            background: "#fff",
+            borderRight: "1px solid #ede5da",
+            borderBottom: "1px solid #ede5da",
             opacity: inView ? 1 : 0,
-            transform: inView ? "translateY(0)" : "translateY(24px)",
-            transition: `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`,
+            transform: inView ? "translateY(0)" : "translateY(16px)",
+            transition: `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s`,
           }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(0,229,160,0.25)"; e.currentTarget.style.background = "rgba(0,229,160,0.04)"; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.background = "rgba(255,255,255,0.03)"; }}
+            onMouseEnter={e => { e.currentTarget.style.background = OL; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "#fff"; }}
           >
-            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: "#00e5a0", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "1rem" }}>{cat}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: O, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 600, marginBottom: "1rem" }}>{cat}</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
               {items.map(s => (
-                <span key={s} style={{
-                  fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "rgba(255,255,255,0.65)",
-                  background: "rgba(255,255,255,0.06)", borderRadius: 3, padding: "3px 10px",
-                }}>{s}</span>
+                <span key={s} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12.5, color: "#6a5e4e", background: "#f5f0eb", borderRadius: 2, padding: "3px 9px" }}>{s}</span>
               ))}
             </div>
           </div>
@@ -285,63 +309,51 @@ function Skills() {
 
 function Projects() {
   return (
-    <section id="projects" style={{ padding: "8rem clamp(1.5rem, 8vw, 8rem)" }}>
-      <FadeIn>
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "#00e5a0", letterSpacing: "0.2em" }}>03 /</span>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#fff", margin: 0 }}>Projects</h2>
-          <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-        </div>
-      </FadeIn>
-      <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+    <section id="projects" style={{ padding: "7rem clamp(1.5rem, 6vw, 6rem)", background: "#FDFAF6" }}>
+      <SectionHead num="03 /" title="Projects" />
+      <div style={{ display: "flex", flexDirection: "column" }}>
         {PROJECTS.map((p, i) => (
-          <FadeIn key={p.title} delay={i * 0.1}>
+          <FadeIn key={p.title} delay={i * 0.08}>
             <div style={{
-              display: "grid", gridTemplateColumns: "1fr 2fr",
-              gap: "3rem", padding: "2.5rem",
-              background: "rgba(255,255,255,0.02)",
-              border: `1px solid rgba(255,255,255,0.07)`,
-              borderRadius: 8, position: "relative", overflow: "hidden",
-              transition: "all 0.3s ease",
+              display: "grid", gridTemplateColumns: "200px 1fr auto",
+              gap: "3rem", alignItems: "start",
+              padding: "2.25rem 0",
+              borderBottom: "1px solid #ede5da",
+              transition: "background 0.2s",
             }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = `${p.accent}40`; e.currentTarget.style.background = `${p.accent}08`; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.background = "rgba(255,255,255,0.02)"; }}
+              onMouseEnter={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.querySelector(".proj-title").style.color = O; }}
+              onMouseLeave={e => { e.currentTarget.querySelector(".proj-title").style.color = "#1a1208"; }}
             >
-              {/* Left */}
-              <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                <div>
-                  <div style={{ fontSize: 40, marginBottom: "1rem" }}>{p.icon}</div>
-                  <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "1.8rem", fontWeight: 800, color: "#fff", margin: "0 0 0.5rem" }}>{p.title}</h3>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: p.accent, letterSpacing: "0.15em" }}>{p.year}</span>
-                </div>
-                <div style={{ display: "flex", gap: "1rem", marginTop: "2rem" }}>
-                  <a href={p.live} style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: p.accent, textDecoration: "none", letterSpacing: "0.1em" }}>LIVE ↗</a>
-                  <a href={p.github} style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "rgba(255,255,255,0.35)", textDecoration: "none", letterSpacing: "0.1em", transition: "color 0.2s" }}
-                    onMouseEnter={e => e.target.style.color = "#fff"}
-                    onMouseLeave={e => e.target.style.color = "rgba(255,255,255,0.35)"}
-                  >GITHUB ↗</a>
-                </div>
+              {/* Left col */}
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#b0a090", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: "0.4rem" }}>{p.year}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: O, letterSpacing: "0.1em", background: OL, display: "inline-block", padding: "2px 8px", borderRadius: 2 }}>{p.tag}</div>
               </div>
-              {/* Right */}
-              <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "1rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.8, marginBottom: "1.5rem" }}>{p.desc}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+
+              {/* Center col */}
+              <div>
+                <h3 className="proj-title" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.6rem", fontWeight: 600, color: "#1a1208", margin: "0 0 0.75rem", transition: "color 0.2s", letterSpacing: "-0.01em" }}>{p.title}</h3>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#9a8e7e", lineHeight: 1.8, margin: "0 0 1.25rem", maxWidth: 560 }}>{p.desc}</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
                   {p.stack.map(s => (
-                    <span key={s} style={{
-                      fontFamily: "'Space Mono', monospace", fontSize: 11,
-                      color: "rgba(255,255,255,0.4)", background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.08)", borderRadius: 2, padding: "3px 10px",
-                      letterSpacing: "0.05em",
-                    }}>{s}</span>
+                    <span key={s} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11.5, color: "#8a7e6e", background: "#f0ebe4", borderRadius: 2, padding: "2px 8px", letterSpacing: "0.03em" }}>{s}</span>
                   ))}
                 </div>
               </div>
-              {/* Index */}
-              <div style={{
-                position: "absolute", right: "2rem", top: "2rem",
-                fontFamily: "'Syne', sans-serif", fontSize: "5rem", fontWeight: 800,
-                color: "rgba(255,255,255,0.03)", lineHeight: 1, userSelect: "none",
-              }}>0{i + 1}</div>
+
+              {/* Right col — links */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", minWidth: 90, alignItems: "flex-end" }}>
+                {p.links.map(l => (
+                  <a key={l.label} href={l.url} target="_blank" rel="noreferrer" style={{
+                    fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#9a8e7e",
+                    textDecoration: "none", letterSpacing: "0.06em", transition: "color 0.2s",
+                    display: "flex", alignItems: "center", gap: 4,
+                  }}
+                    onMouseEnter={e => e.currentTarget.style.color = O}
+                    onMouseLeave={e => e.currentTarget.style.color = "#9a8e7e"}
+                  >{l.label} ↗</a>
+                ))}
+              </div>
             </div>
           </FadeIn>
         ))}
@@ -352,35 +364,24 @@ function Projects() {
 
 function Research() {
   return (
-    <section id="research" style={{ padding: "8rem clamp(1.5rem, 8vw, 8rem)" }}>
-      <FadeIn>
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "#00e5a0", letterSpacing: "0.2em" }}>04 /</span>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#fff", margin: 0 }}>Research</h2>
-          <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-        </div>
-      </FadeIn>
+    <section id="research" style={{ padding: "7rem clamp(1.5rem, 6vw, 6rem)", background: "#fff" }}>
+      <SectionHead num="04 /" title="Research" />
       <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
         {RESEARCH.map((r, i) => (
-          <FadeIn key={i} delay={i * 0.15}>
+          <FadeIn key={i} delay={i * 0.1}>
             <div style={{
-              padding: "2rem 2.5rem",
-              background: "rgba(255,255,255,0.02)",
-              border: "1px solid rgba(255,255,255,0.07)",
-              borderLeft: `3px solid ${r.color}`,
-              borderRadius: "0 8px 8px 0",
-              transition: "all 0.3s ease",
-            }}
-              onMouseEnter={e => { e.currentTarget.style.background = `${r.color}08`; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.02)"; }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "2rem", flexWrap: "wrap" }}>
-                <div style={{ flex: 1 }}>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 10, color: r.color, letterSpacing: "0.15em", textTransform: "uppercase", display: "block", marginBottom: "0.75rem" }}>{r.type}</span>
-                  <h3 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "1rem", fontWeight: 600, color: "#fff", margin: "0 0 0.75rem", lineHeight: 1.6 }}>{r.title}</h3>
-                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{r.venue}</span>
-                </div>
+              display: "grid", gridTemplateColumns: "160px 1fr",
+              gap: "2.5rem", alignItems: "start",
+              padding: "2rem",
+              background: OL,
+              border: "1px solid #eaddd0",
+              borderRadius: 4,
+            }}>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: O, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 600, marginBottom: "0.4rem" }}>{r.type}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#b0a090" }}>{r.venue}</div>
               </div>
+              <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.2rem", fontWeight: 600, color: "#2a1e10", lineHeight: 1.55, margin: 0 }}>{r.title}</h3>
             </div>
           </FadeIn>
         ))}
@@ -391,54 +392,39 @@ function Research() {
 
 function Experience() {
   return (
-    <section id="experience" style={{ padding: "8rem clamp(1.5rem, 8vw, 8rem)" }}>
+    <section id="experience" style={{ padding: "7rem clamp(1.5rem, 6vw, 6rem)", background: "#FDFAF6" }}>
+      <SectionHead num="05 /" title="Experience" />
+
       <FadeIn>
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "4rem" }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "#00e5a0", letterSpacing: "0.2em" }}>05 /</span>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#fff", margin: 0 }}>Experience</h2>
-          <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.08)" }} />
-        </div>
-      </FadeIn>
-      <FadeIn delay={0.1}>
-        <div style={{
-          padding: "2.5rem",
-          background: "rgba(255,255,255,0.02)",
-          border: "1px solid rgba(255,255,255,0.07)",
-          borderRadius: 8,
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem", marginBottom: "1.5rem" }}>
-            <div>
-              <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "1.4rem", fontWeight: 800, color: "#fff", margin: "0 0 0.4rem" }}>Java & MERN Development Intern</h3>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 13, color: "#00e5a0" }}>CodeSquadz Education Pvt. Ltd</span>
-            </div>
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "rgba(255,255,255,0.3)", padding: "0.4rem 1rem", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 2 }}>June 2025 – July 2025</span>
+        <div style={{ display: "grid", gridTemplateColumns: "160px 1fr", gap: "2.5rem", alignItems: "start", paddingBottom: "3rem", borderBottom: "1px solid #ede5da" }}>
+          <div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#b0a090", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "0.5rem" }}>June – July 2025</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: O, letterSpacing: "0.08em", background: OL, display: "inline-block", padding: "2px 8px", borderRadius: 2 }}>Internship</div>
           </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "1rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.8, margin: "0 0 1.5rem" }}>
-            Built <strong style={{ color: "rgba(255,255,255,0.8)" }}>EduCrypt</strong> — a full-stack Student Management System featuring modules for student records, attendance tracking, grade management, and fee processing.
-          </p>
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-            {["React", "Java Servlets", "JSP"].map(t => (
-              <span key={t} style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.4)", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 2, padding: "3px 10px" }}>{t}</span>
-            ))}
+          <div>
+            <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.6rem", fontWeight: 600, color: "#1a1208", margin: "0 0 0.25rem", letterSpacing: "-0.01em" }}>Java & MERN Development Intern</h3>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: O, marginBottom: "1rem" }}>CodeSquadz Education Pvt. Ltd</div>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#9a8e7e", lineHeight: 1.8, marginBottom: "1.25rem" }}>
+              Built <strong style={{ color: "#5a4e3e", fontWeight: 500 }}>EduCrypt</strong> — a full-stack Student Management System with modules for student records, attendance tracking, grade management, and fee processing.
+            </p>
+            <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+              {["React", "Java Servlets", "JSP"].map(t => (
+                <span key={t} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11.5, color: "#8a7e6e", background: "#f0ebe4", borderRadius: 2, padding: "2px 8px" }}>{t}</span>
+              ))}
+            </div>
           </div>
         </div>
       </FadeIn>
 
       {/* Certifications */}
-      <FadeIn delay={0.2}>
+      <FadeIn delay={0.15}>
         <div style={{ marginTop: "3rem" }}>
-          <h3 style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "rgba(255,255,255,0.3)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "1.5rem" }}>Certifications</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
-            {["Winter School Certificate – Advanced ML (2025)", "Research Presentation Certificate – IICTDS-2025", "Research Presentation Certificate – ICSDCT-2025", "Summer Internship – Advanced Java with MERN"].map((cert, i) => (
-              <div key={i} style={{
-                padding: "1rem 1.25rem",
-                background: "rgba(255,255,255,0.02)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                borderRadius: 6,
-                display: "flex", alignItems: "flex-start", gap: "0.75rem",
-              }}>
-                <span style={{ color: "#00e5a0", fontSize: 16, marginTop: 2 }}>✦</span>
-                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>{cert}</span>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#b0a090", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "1.5rem" }}>Certifications</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1rem" }}>
+            {["Winter School Certificate — Advanced ML (2025)", "Research Presentation — IICTDS-2025, NMIMS Chandigarh", "Research Presentation — ICSDCT-2025, VIPS Delhi", "Summer Internship — Advanced Java with MERN"].map((cert, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", padding: "1rem 1.25rem", background: "#fff", border: "1px solid #ede5da", borderRadius: 4 }}>
+                <span style={{ color: O, fontSize: 14, marginTop: 1, flexShrink: 0 }}>✦</span>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#7a6e5e", lineHeight: 1.5 }}>{cert}</span>
               </div>
             ))}
           </div>
@@ -450,36 +436,37 @@ function Experience() {
 
 function Contact() {
   return (
-    <section id="contact" style={{ padding: "8rem clamp(1.5rem, 8vw, 8rem)", textAlign: "center" }}>
+    <section id="contact" style={{ padding: "8rem clamp(1.5rem, 6vw, 6rem)", background: "#1a1208" }}>
       <FadeIn>
-        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: 12, color: "#00e5a0", letterSpacing: "0.2em", marginBottom: "1.5rem" }}>06 / CONTACT</div>
-        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2.5rem, 8vw, 5rem)", fontWeight: 800, color: "#fff", margin: "0 0 1.5rem", lineHeight: 1.1 }}>
-          Let's Build<br />
-          <span style={{ color: "#00e5a0" }}>Something.</span>
-        </h2>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "1.1rem", color: "rgba(255,255,255,0.4)", marginBottom: "3rem", maxWidth: 480, margin: "0 auto 3rem" }}>
-          Open to internships, collaborations, and interesting projects. Let's connect.
-        </p>
-        <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="mailto:kanveermadan@gmail.com" style={{
-            padding: "1rem 2.5rem", background: "#00e5a0", color: "#08080c",
-            fontFamily: "'Space Mono', monospace", fontSize: 13, fontWeight: 700,
-            letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none",
-            borderRadius: 2, transition: "transform 0.2s, box-shadow 0.2s",
-          }}
-            onMouseEnter={e => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 8px 32px rgba(0,229,160,0.3)"; }}
-            onMouseLeave={e => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = "none"; }}
-          >Send Email ↗</a>
-          <a href="https://linkedin.com/in/kanveer-madan" target="_blank" rel="noreferrer" style={{
-            padding: "1rem 2.5rem", background: "transparent",
-            border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)",
-            fontFamily: "'Space Mono', monospace", fontSize: 13,
-            letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none",
-            borderRadius: 2, transition: "all 0.2s",
-          }}
-            onMouseEnter={e => { e.target.style.borderColor = "#00e5a0"; e.target.style.color = "#00e5a0"; }}
-            onMouseLeave={e => { e.target.style.borderColor = "rgba(255,255,255,0.15)"; e.target.style.color = "rgba(255,255,255,0.6)"; }}
-          >LinkedIn ↗</a>
+        <div style={{ maxWidth: 680 }}>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: O, letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 500, marginBottom: "1.5rem" }}>06 / Contact</div>
+          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2.5rem, 8vw, 5.5rem)", fontWeight: 600, color: "#fff", margin: "0 0 1.75rem", lineHeight: 1.0, letterSpacing: "-0.01em" }}>
+            Let's build<br /><em style={{ color: O, fontStyle: "italic" }}>something great.</em>
+          </h2>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "1rem", color: "#8a7e70", lineHeight: 1.85, marginBottom: "3rem", maxWidth: 460 }}>
+            Open to internships, research collaborations, and interesting projects. Reach out anytime.
+          </p>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <a href="mailto:kanveermadan@gmail.com" style={{
+              padding: "0.9rem 2.25rem", background: O, color: "#fff",
+              fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 500,
+              letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none",
+              borderRadius: 1, transition: "opacity 0.2s",
+            }}
+              onMouseEnter={e => e.target.style.opacity = "0.85"}
+              onMouseLeave={e => e.target.style.opacity = "1"}
+            >Send Email</a>
+            <a href="https://linkedin.com/in/kanveer-madan" target="_blank" rel="noreferrer" style={{
+              padding: "0.9rem 2.25rem", background: "transparent",
+              border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.5)",
+              fontFamily: "'DM Sans', sans-serif", fontSize: 13,
+              letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none",
+              borderRadius: 1, transition: "all 0.2s",
+            }}
+              onMouseEnter={e => { e.target.style.borderColor = O; e.target.style.color = O; }}
+              onMouseLeave={e => { e.target.style.borderColor = "rgba(255,255,255,0.12)"; e.target.style.color = "rgba(255,255,255,0.5)"; }}
+            >LinkedIn ↗</a>
+          </div>
         </div>
       </FadeIn>
     </section>
@@ -488,7 +475,6 @@ function Contact() {
 
 export default function Portfolio() {
   const [activeNav, setActiveNav] = useState("About");
-
   useEffect(() => {
     const sections = NAV_LINKS.map(l => document.getElementById(l.toLowerCase()));
     const obs = new IntersectionObserver((entries) => {
@@ -501,38 +487,30 @@ export default function Portfolio() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
-        body { background: #08080c; color: #fff; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        @keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #08080c; }
-        ::-webkit-scrollbar-thumb { background: rgba(0,229,160,0.3); border-radius: 2px; }
-        @media (max-width: 768px) {
-          .nav-links { display: none; }
-          section[id="projects"] > div > div > div { grid-template-columns: 1fr !important; }
+        body { background: #FDFAF6; color: #1a1208; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: #f5f0eb; }
+        ::-webkit-scrollbar-thumb { background: #d8c8b4; border-radius: 2px; }
+        @media (max-width: 700px) {
+          nav > div:last-child { display: none; }
+          .proj-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
-      <div style={{ background: "#08080c", minHeight: "100vh" }}>
-        <Navbar active={activeNav} onNav={setActiveNav} />
+      <div>
+        <Navbar active={activeNav} />
         <Hero />
-        {/* Section separator */}
-        <div style={{ height: 1, background: "linear-gradient(to right, transparent, rgba(0,229,160,0.15), transparent)", margin: "0 clamp(1.5rem, 8vw, 8rem)" }} />
         <Skills />
-        <div style={{ height: 1, background: "linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent)", margin: "0 clamp(1.5rem, 8vw, 8rem)" }} />
         <Projects />
-        <div style={{ height: 1, background: "linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent)", margin: "0 clamp(1.5rem, 8vw, 8rem)" }} />
         <Research />
-        <div style={{ height: 1, background: "linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent)", margin: "0 clamp(1.5rem, 8vw, 8rem)" }} />
         <Experience />
-        <div style={{ height: 1, background: "linear-gradient(to right, transparent, rgba(0,229,160,0.15), transparent)", margin: "0 clamp(1.5rem, 8vw, 8rem)" }} />
         <Contact />
-        <footer style={{ textAlign: "center", padding: "2rem", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-          <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: "rgba(255,255,255,0.2)", letterSpacing: "0.1em" }}>
-            © 2026 KANVEER MADAN — BUILT WITH REACT
+        <footer style={{ textAlign: "center", padding: "1.5rem", background: "#1a1208", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "rgba(255,255,255,0.2)", letterSpacing: "0.1em" }}>
+            © 2026 KANVEER MADAN
           </span>
         </footer>
       </div>
